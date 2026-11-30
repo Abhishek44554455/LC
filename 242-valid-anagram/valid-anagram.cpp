@@ -1,20 +1,16 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-        if(s.size()!=t.size()){
-                return false;
-                
-            }
-        sort(s.begin(),s.end());
-        sort(t.begin(),t.end());
-        
-        for(int i=0;i<s.size();i++){
-           
-            if(s[i]!=t[i]){
-                return false;
-                
-            }
+        if(s.size()!=t.size()) return false;
+        int n=s.size();
+        unordered_map<int,int>mp;
+        for(int i=0;i<n;i++){
+            mp[s[i]]++;
+            mp[t[i]]--;
         }
-        return true;
+        for(auto it:mp){
+            if(it.second!=0) return false;
+        }
+            return true;
     }
 };
