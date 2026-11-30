@@ -1,12 +1,18 @@
 class Solution {
 public:
     int largestAltitude(vector<int>& arr) {
+        vector<int>pre;
+        pre.push_back(0);
         int sum=0;
-        int mx=0;
         for(int i=0;i<arr.size();i++){
             sum+=arr[i];
-            mx=max(mx,sum);
+            pre.push_back(sum);
+            
         }
-        return mx;
+        int mini=0;
+        for(int i=0;i<pre.size();i++){
+            mini=max(pre[i],mini);
+        }
+        return mini;
     }
 };
