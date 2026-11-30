@@ -1,14 +1,15 @@
 class Solution {
 public:
     int maxProfit(vector<int>& arr) {
-        int n=arr.size();
-        int minSoFar=arr[0];
+        int minSofar=arr[0];
+        int maxDiff=INT_MIN;
         int ans=0;
-        for(int i=0;i<n;i++){
-            if(arr[i]>minSoFar){
-                ans=ans+(arr[i]-minSoFar);
+        for(int i=1;i<arr.size();i++){
+            if(arr[i]>minSofar){
+                // maxDiff=max(maxDiff,arr[i]-minSofar);
+                ans+=(arr[i]-minSofar);
             }
-            minSoFar=arr[i];
+            minSofar=arr[i];
         }
         return ans;
     }
