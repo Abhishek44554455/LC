@@ -11,7 +11,7 @@
  */
 class Solution {
 public:
-    int sumOfLeftLeaves(TreeNode* root) {
+    int solve(TreeNode* root){
         if(root==NULL) return 0;
         queue<TreeNode*>q;
         q.push(root);
@@ -31,5 +31,9 @@ public:
             }
         }
         return sum;
+
+    }
+    int sumOfLeftLeaves(TreeNode* root) {
+        return solve(root);
     }
 };
