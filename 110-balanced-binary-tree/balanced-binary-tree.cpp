@@ -12,15 +12,13 @@
 class Solution {
 public:
     int height(TreeNode* root){
-        if(root==NULL) return -1;
-        int left=height(root->left);
-        int right=height(root->right);
-        return 1+max(left,right);
+        if(root==NULL) return 0;
+        return 1+max(height(root->left),height(root->right));
     }
     bool isBalanced(TreeNode* root) {
         if(root==NULL) return 1;
         int lh=height(root->left);
         int rh=height(root->right);
-        return (abs(rh-lh)<=1 && isBalanced(root->left) && isBalanced(root->right));
+        return (abs(lh-rh)<=1 && isBalanced(root->left) && isBalanced(root->right));
     }
 };
