@@ -1,19 +1,28 @@
 class Solution {
 public:
-    int solve(vector<int>& cost,int i,vector<int>&dp){
+    // int value=0;
+    int solve(int i,vector<int>& cost){
         int n=cost.size();
         if(i>=n) return 0;
-        if(dp[i]!=-1){
-            return dp[i];
+        return min((cost[i]+solve(i+1,cost)),(cost[i]+solve(i+2,cost)));
+
+    }
+    int solveTab(int i,vector<int>&cost){
+        int n=cost.size();
+        vector<int>dp(n+2,0);
+        dp[n+1]=0;
+        dp[n]=0;
+        for(int i=n-1;i>=0;i--){
+            dp[i]=cost[i]+min(dp[i+1],dp[i+2]);
         }
-        return dp[i]= min(cost[i]+solve(cost,i+1,dp),cost[i]+solve(cost,i+2,dp));
+        return min(dp[0],dp[1]);
     }
     int minCostClimbingStairs(vector<int>& cost) {
+        // vector<int>dp
         int n=cost.size();
-        vector<int>dp(n+1,-1);
-        int case1=solve(cost,0,dp);
-        int case2=solve(cost,1,dp);
+        if(n<=0) return 0;
+        int case1=solveTab(0,cost);
+        int case2=solveTab(1,cost);
         return min(case1,case2);
-        
     }
 };
