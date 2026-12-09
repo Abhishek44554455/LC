@@ -31,11 +31,26 @@ public:
             sum+=nums[i];
         }
         int w=sum/2;
-        vector<vector<int>>dp(n+1,vector<int>(w+1,-1));
-        if(sum%2!=0){
-            return false;
-        }else{
-            return solveMem(nums,n,w,dp);
+        if(sum%2!=0) return false;
+        vector<vector<int>>dp(n+1,vector<int>(w+1,0));
+        //basecase-1 index=0
+        for(int j=0;j<w+1;j++){
+            dp[0][j]=0;
         }
+        for(int i=0;i<n+1;i++){
+            dp[i][0]=1;
+        }
+        for(int i=1;i<n+1;i++){
+            for(int j=1;j<w+1;j++){
+                int take=0;
+                int skip=dp[i-1][j];
+                if(nums[i-1]<=j){
+                    take=dp[i-1][j-nums[i-1]];
+                }
+                dp[i][j]=take||skip;
+            }
+        }
+        return dp[n][w];
+        
     }
 };
