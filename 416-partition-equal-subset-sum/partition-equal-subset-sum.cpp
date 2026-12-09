@@ -1,51 +1,41 @@
 class Solution {
 public:
-    bool solve(vector<int>&arr,int target,int index){
-        // if(target==0){
-        //     return true;
-        // }
-        // if(index==arr.size()){
-        //     return false;
-        // }
-        // if(t[index][target]!=-1){
-        //     return t[index][target];
-        // }
-        // if(arr[index]>target){
-        //     return t[index][target]=solve(arr,target,index+1,t);
-        // }else{
-        //     return t[index][target]= solve(arr,target-arr[index],index+1,t) || solve(arr,target,index+1,t);
-        // }
-
-        //tabulation
-        int n=arr.size();
-        vector<vector<int>>t(n+1,vector<int>(target+1,0));
-        for(int i=0;i<n;i++){
-            t[i][0]=1;
+    int solve(vector<int>&nums,int index,int sum){
+        if(sum==0 )return 1;
+        if(index==0) return 0;
+        int skip=0;
+        int take=0;
+        if(nums[index]<=sum){
+            take=solve(nums,index-1,sum-nums[index]);
         }
-        for(int i=n-1;i>=0;i--){
-            for(int j=1;j<=target;j++){
-                if(arr[i]>j){
-                     t[i][j]=t[i+1][j];
-                }else{
-                    t[i][j]=t[i+1][j-arr[i]] || t[i+1][j];
-                }
-            }
+        skip=solve(nums,index-1,sum);
+        return take||skip;
+    }
+    int solveMem(vector<int>&nums,int index,int sum,vector<vector<int>>&dp){
+        if(sum==0) return 1;
+        if(index==0) return 0;
+        if(dp[index-1][sum]!=-1) return dp[index-1][sum];
+        int skip=0;
+        int take=0;
+        if(nums[index-1]<=sum){
+            take=solveMem(nums,index-1,sum-nums[index-1],dp);
         }
-        return t[0][target];
-
+        skip=solveMem(nums,index-1,sum,dp);
+        return dp[index-1][sum]=take||skip;
 
     }
     bool canPartition(vector<int>& nums) {
         int n=nums.size();
         int sum=0;
-        for(int num:nums){
-            sum+=num;
+        for(int i=0;i<n;i++){
+            sum+=nums[i];
         }
+        int w=sum/2;
+        vector<vector<int>>dp(n+1,vector<int>(w+1,-1));
         if(sum%2!=0){
             return false;
+        }else{
+            return solveMem(nums,n,w,dp);
         }
-        int target=sum/2;
-        
-       return  solve(nums,target,0);
     }
 };
